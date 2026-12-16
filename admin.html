@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Etoru Tools — Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#08090b;--panel:#111317;--panel2:#171a20;--line:#292e37;--muted:#9299a5;--white:#f6f7f9;--accent:#fff;--soft:#c8cdd5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#242832 0%,#101216 34%,var(--bg) 72%);color:var(--white);font:15px Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh}
+main{max-width:1080px;margin:0 auto;padding:34px 24px 64px}.brandbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:13px}.brandmark{width:44px;height:44px;border:1px solid #59606b;border-radius:14px;display:grid;place-items:center;font-weight:900;letter-spacing:-2px;background:linear-gradient(145deg,#252a33,#0d0f12);box-shadow:0 8px 30px #0008}.brandname{font-size:19px;font-weight:850;letter-spacing:1.5px}.brandname span{color:#8f96a2;font-weight:500}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#9da4af;margin-top:4px}.secure{font-size:12px;color:#b7bec8;border:1px solid var(--line);border-radius:999px;padding:9px 13px;background:#111318}
+h1{font-size:clamp(26px,4vw,38px);letter-spacing:-1.5px;margin:0 0 7px}h2{font-size:21px;letter-spacing:-.5px;margin:0}h3{font-size:16px;margin:0 0 16px}p{color:var(--muted);line-height:1.6}.intro{margin:0 0 24px;color:#a9b0bb}.panel{border:1px solid var(--line);border-radius:22px;padding:25px;background:linear-gradient(145deg,#15181e,#0e1014);box-shadow:0 18px 55px #0006;margin:18px 0}.hidden{display:none!important}
+#login{max-width:560px;margin:60px auto;padding:30px}#login button{margin-top:16px}.login-kicker{font-size:11px;text-transform:uppercase;letter-spacing:1.8px;color:#9da4af;margin-bottom:12px}
+.dashboard-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:22px}.dashboard-head p{margin:6px 0 0;font-size:13px}.head-actions{display:flex;align-items:center;gap:10px}.pill{border:1px solid #3b424d;color:#d5dae1;padding:8px 11px;border-radius:999px;font-size:11px;letter-spacing:.7px;text-transform:uppercase}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 22px}.stat{padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#0d0f13}.stat-label{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#89919d}.stat-value{font-size:23px;font-weight:800;margin-top:7px;letter-spacing:-.8px}.stat-note{font-size:12px;color:#7f8793;margin-top:3px}
+.section-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.section-tag{font-size:11px;color:#9da4af;text-transform:uppercase;letter-spacing:1.5px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#aeb5c0;font-weight:650;letter-spacing:.2px}.field small{font-size:11px;color:#747d89}.input, input,textarea{width:100%;padding:14px 15px;border-radius:12px;border:1px solid #343a45;background:#0b0d11;color:#f7f8fa;margin:0;font:inherit;outline:none;transition:border-color .18s,box-shadow .18s}.input:focus,input:focus,textarea:focus{border-color:#aeb6c2;box-shadow:0 0 0 3px #ffffff12}input::placeholder,textarea::placeholder{color:#68717d}textarea{resize:vertical;min-height:112px}#imageUrls{min-height:90px}.form-actions{display:flex;gap:10px;margin-top:16px}.form-actions button{flex:1}
+button{padding:13px 16px;border-radius:12px;border:1px solid #f4f5f7;background:#f4f5f7;color:#090a0c;font:inherit;font-weight:800;letter-spacing:.25px;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}button:hover{transform:translateY(-1px);background:#dfe3e8}button:disabled{opacity:.55;cursor:wait;transform:none}button.alt{background:#171a20;border-color:#3a414c;color:#f1f3f6}button.alt:hover{background:#222731}.logout{width:auto!important;min-width:112px}.status{font-size:13px;color:#c3cad4;min-height:20px;margin:12px 0 0}.divider{border:0;border-top:1px solid var(--line);margin:26px 0}
+.listing-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.listing-count{font-size:12px;color:#aeb5c0;border:1px solid var(--line);padding:7px 10px;border-radius:999px}.listing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.item{border:1px solid var(--line);border-radius:16px;padding:17px;background:linear-gradient(145deg,#15181e,#101216);min-width:0}.item b{font-size:16px;display:block;overflow-wrap:anywhere}.item p{font-size:13px;margin:7px 0 14px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1;min-width:85px;padding:10px 11px;font-size:11px}.notice{padding:14px 16px;border:1px solid #4a4538;background:#17150f;border-radius:14px;color:#c9bd9c;font-size:12px;line-height:1.65;margin-top:20px}.notice strong{color:#eee2bf}
+@media(max-width:700px){main{padding:22px 14px 40px}.panel{padding:18px;border-radius:18px}.brandbar{margin-bottom:22px}.secure{display:none}.stats{gap:8px}.stat{padding:13px 12px}.stat-value{font-size:20px}.listing-grid{grid-template-columns:1fr}#login{margin:35px auto;padding:22px}.dashboard-head{align-items:flex-start}.head-actions{flex-direction:column;align-items:flex-end}.pill{white-space:nowrap}}
+@media(max-width:430px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.form-actions{flex-direction:column}.dashboard-head h2{font-size:18px}}
+</style></head><body><main>
+<header class="brandbar"><div class="brand"><div class="brandmark">E</div><div><div class="brandname">ETORU <span>TOOLS</span></div><div class="eyebrow">STORE CONTROL CENTER</div></div></div><div class="secure">● &nbsp; Secure admin session</div></header>
+<h1>Store dashboard</h1><p class="intro">Manage your Free Fire inventory, listings and publishing status.</p>
+<section class="panel" id="login"><div class="login-kicker">Restricted access</div><h2>Admin sign in</h2><p>Continue with your authorized Google account to manage the store.</p>
+<button id="loginBtn">CONTINUE WITH GOOGLE</button><p id="loginMsg" class="status"></p></section>
+<section class="panel hidden" id="app">
+<div class="dashboard-head"><div><div class="section-tag">Overview</div><h2>Manage listings</h2><p>Your store inventory and publishing controls.</p></div><div class="head-actions"><span class="pill">Admin access</span><button id="logout" class="alt logout">LOG OUT</button></div></div>
+<div class="stats"><div class="stat"><div class="stat-label">Inventory</div><div class="stat-value" id="inventoryStat">—</div><div class="stat-note">Total listings loaded</div></div><div class="stat"><div class="stat-label">Store status</div><div class="stat-value">Live</div><div class="stat-note">Firestore connected after login</div></div><div class="stat"><div class="stat-label">Publishing</div><div class="stat-value">Manual</div><div class="stat-note">You control every listing</div></div></div>
+<div class="section-top"><div><div class="section-tag">Inventory management</div><h3 id="formTitle" style="margin:5px 0 0">Add new ID</h3></div><span class="pill">New listing</span></div>
+<div class="form-grid">
+<div class="field full"><label for="title">LISTING TITLE</label><input id="title" maxlength="70" placeholder="e.g. Level 75 account • 8 Evo guns"></div>
+<div class="field"><label for="price">PRICE (₹)</label><input id="price" type="number" min="0" placeholder="Enter selling price"></div>
+<div class="field"><label for="highlights">LEVEL / EVO HIGHLIGHTS</label><input id="highlights" maxlength="90" placeholder="e.g. Level 72 · 5 Evo max"></div>
+<div class="field full"><label for="description">ACCOUNT DESCRIPTION</label><textarea id="description" maxlength="500" rows="4" placeholder="Add account details, notable items and other highlights..."></textarea></div>
+<div class="field full"><label for="imageUrls">IMAGE URLS</label><textarea id="imageUrls" rows="3" placeholder="Optional: paste direct HTTPS image URLs, one per line (up to 8)."></textarea><small>Optional for now. Direct HTTPS links only; photo upload will be added separately.</small></div>
+</div>
+<div class="form-actions"><button id="publish">PUBLISH LISTING</button><button id="cancel" class="alt">CLEAR FORM</button></div>
+<p id="formMsg" class="status"></p>
+<hr class="divider">
+<div class="listing-head"><div><div class="section-tag">Store inventory</div><h3 style="margin:5px 0 0">All listings</h3></div><span class="listing-count" id="listMsg">Loading…</span></div><div id="list" class="listing-grid"></div>
+</section>
+<div class="notice"><strong>Security note:</strong> Admin access is restricted by your Firebase UID and Firestore rules. Keep this page private. Image uploads are not enabled yet; currently add direct HTTPS image links. We will add direct photo upload in the next phase.</div>
+</main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithRedirect,getRedirectResult,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import {getFirestore,collection,addDoc,getDocs,doc,updateDoc,deleteDoc,query,orderBy,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+const config={apiKey:"AIzaSyBlAp6xRovK-_xe4cznp1R9DHqIhQVMq5g",authDomain:"etoru-tools.firebaseapp.com",projectId:"etoru-tools",storageBucket:"etoru-tools.firebasestorage.app",messagingSenderId:"862874924716",appId:"1:862874924716:web:85fe5caf4d81e68b681109"};
+const ADMIN_UID="78xJDf3C5eT5JqBE4oxmBpsCGzu2";
+const app=initializeApp(config),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);let editing=null;
+const googleProvider=new GoogleAuthProvider(); googleProvider.setCustomParameters({prompt:"select_account"}); $("loginMsg").textContent="Ready. Tap Continue with Google.";
+getRedirectResult(auth).then(result=>{if(result?.user){$("loginMsg").textContent="Google sign-in complete. Checking admin access…";}}).catch(e=>{$("loginMsg").textContent=(e.code||"redirect-error")+": "+(e.message||"Google sign-in failed");});
+$("loginBtn").addEventListener("click",async()=>{
+ $("loginMsg").textContent="Redirecting to Google…";
+ $("loginBtn").disabled=true;
+ try {
+   await signInWithRedirect(auth,googleProvider);
+ } catch(e) {
+   $("loginMsg").textContent=(e.code||"login-error")+": "+(e.message||"Google sign-in failed");
+ } finally { /* Redirect navigates away; keep button state while redirect starts. */ }
+});
+window.addEventListener("error",e=>{$("loginMsg").textContent="Page error: "+(e.message||"Unknown JavaScript error")});
+window.addEventListener("unhandledrejection",e=>{$("loginMsg").textContent="App error: "+(e.reason?.message||String(e.reason||"Unknown error"))});
+$("logout").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async user=>{
+ if(!user){$("login").classList.remove("hidden");$("app").classList.add("hidden");return}
+ if(user.uid!==ADMIN_UID){$("loginMsg").textContent="This Google account is not authorized. UID: "+user.uid+" — send this UID to update Admin access.";await signOut(auth);return}
+ $("login").classList.add("hidden");$("app").classList.remove("hidden");load();
+});
+function reset(){editing=null;["title","price","highlights","description","imageUrls"].forEach(id=>$(id).value="");$("formTitle").textContent="Add new ID";$("publish").textContent="PUBLISH LISTING";}
+$("cancel").onclick=reset;
+$("publish").onclick=async()=>{
+ const title=$("title").value.trim(),price=$("price").value.trim(),description=$("description").value.trim();
+ const imageUrls=$("imageUrls").value.split(/\n/).map(x=>x.trim()).filter(x=>/^https:\/\//i.test(x)).slice(0,8);
+ if(!title||!price||!description){$("formMsg").textContent="Please enter listing title, price and account description.";return}
+ const data={title,price,highlights:$("highlights").value.trim(),description,imageUrls,status:"approved",updatedAt:serverTimestamp()};
+ const btn=$("publish");btn.disabled=true;btn.textContent=editing?"SAVING…":"PUBLISHING…";
+ try{
+   if(editing) await updateDoc(doc(db,"listings",editing),data);
+   else await addDoc(collection(db,"listings"),{...data,createdAt:serverTimestamp()});
+   $("formMsg").textContent=editing?"Listing updated successfully.":"Listing published successfully.";
+   reset();await load();
+ }catch(e){
+   $("formMsg").textContent=(e.code||"save-error")+": "+(e.message||"Could not save listing.");
+ }finally{
+   btn.disabled=false;btn.textContent=editing?"SAVE CHANGES":"PUBLISH LISTING";
+ }
+};
+async function load(){
+ $("listMsg").textContent="Loading…";$("list").innerHTML="";
+ try{const snap=await getDocs(query(collection(db,"listings"),orderBy("createdAt","desc")));$("listMsg").textContent=snap.size+" listing(s)";
+ $("inventoryStat").textContent=String(snap.size); snap.forEach(d=>{const x=d.data(),el=document.createElement("div");el.className="item";const h=document.createElement("b");h.textContent=x.title||"Untitled";const p=document.createElement("p");p.textContent="₹"+(x.price||"—")+" · "+(x.status||"pending");
+ const actions=document.createElement("div");actions.className="actions";const edit=document.createElement("button");edit.className="alt";edit.textContent="EDIT";edit.onclick=()=>{editing=d.id;$("title").value=x.title||"";$("price").value=x.price||"";$("highlights").value=x.highlights||"";$("description").value=x.description||"";$("imageUrls").value=(x.imageUrls||[]).join("\n");$("formTitle").textContent="Edit listing";$("publish").textContent="SAVE CHANGES";window.scrollTo(0,0)};
+ const del=document.createElement("button");del.className="alt";del.textContent="DELETE";del.onclick=async()=>{if(confirm("Delete this listing?")){await deleteDoc(doc(db,"listings",d.id));load()}};
+ const hide=document.createElement("button");hide.className="alt";hide.textContent=x.status==="approved"?"UNPUBLISH":"PUBLISH";hide.onclick=async()=>{await updateDoc(doc(db,"listings",d.id),{status:x.status==="approved"?"hidden":"approved"});load()};
+ actions.append(edit,hide,del);el.append(h,p,actions);$("list").append(el)});
+ }catch(e){$("listMsg").textContent=e.message}
+}
+</script></body></html>
