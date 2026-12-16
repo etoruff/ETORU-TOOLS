@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Etoru Tools — Admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080808;color:#f5f5f5;font:15px Inter,Arial,sans-serif}main{max-width:760px;margin:28px auto;padding:18px}
+h1{letter-spacing:-1px}p,small{color:#aaa;line-height:1.6}.panel{border:1px solid #333;border-radius:16px;padding:18px;background:#101010;margin:15px 0}
+input,textarea,button{width:100%;padding:13px;border-radius:9px;border:1px solid #444;background:#171717;color:white;margin:7px 0;font:inherit}
+button{background:#fff;color:#080808;font-weight:800;cursor:pointer}button.alt{background:#171717;color:white}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hidden{display:none}.item{border-top:1px solid #333;padding:14px 0}.actions{display:flex;gap:8px}.actions button{flex:1}
+.notice{padding:12px;border:1px solid #66552a;background:#211d12;border-radius:10px;color:#e8d49a;font-size:12px;line-height:1.5}
+.status{color:#c9c9c9;font-size:13px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>ETORU <span style="color:#999">ADMIN</span></h1><p>Private Free Fire ID Store management.</p>
+<section class="panel" id="login"><h2>Admin login</h2>
+<input id="email" type="email" placeholder="Your Firebase admin email">
+<input id="password" type="password" placeholder="Password">
+<button id="loginBtn">SIGN IN</button><p id="loginMsg" class="status"></p></section>
+<section class="panel hidden" id="app">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2>Manage listings</h2><button id="logout" class="alt" style="width:auto">LOG OUT</button></div>
+<h3 id="formTitle">Add new ID</h3>
+<input id="title" maxlength="70" placeholder="Listing title">
+<div class="row"><input id="price" type="number" min="0" placeholder="Price (₹)"><input id="highlights" maxlength="90" placeholder="Level / Evo highlights"></div>
+<textarea id="description" maxlength="500" rows="4" placeholder="Account description"></textarea>
+<textarea id="imageUrls" rows="4" placeholder="Paste image URLs, one per line (up to 8). Image hosting setup is required."></textarea>
+<div class="row"><button id="publish">PUBLISH LISTING</button><button id="cancel" class="alt">CLEAR FORM</button></div>
+<p id="formMsg" class="status"></p><hr style="border-color:#333"><h3>All listings</h3><p id="listMsg" class="status">Loading…</p><div id="list"></div>
+</section>
+<div class="notice">Admin access is restricted to your Firebase UID. Public visitors cannot see this page from the main website, and Firestore rules also enforce admin-only writes. Do not share this URL or your password. Images must be hosted first and pasted as direct HTTPS URLs; Firebase Storage is not enabled on the current billing plan.</div>
+</main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import {getFirestore,collection,addDoc,getDocs,doc,updateDoc,deleteDoc,query,orderBy,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+const config={apiKey:"AIzaSyBlAp6xRovK-_xe4cznp1R9DHqIhQVMq5g",authDomain:"etoru-tools.firebaseapp.com",projectId:"etoru-tools",storageBucket:"etoru-tools.firebasestorage.app",messagingSenderId:"862874924716",appId:"1:862874924716:web:85fe5caf4d81e68b681109"};
+const ADMIN_UID="78xJDf3C5eT5JqBE4oxmBpsCGzu2";
+const app=initializeApp(config),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);let editing=null;
+$("loginBtn").onclick=async()=>{$("loginMsg").textContent="Signing in…";try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}catch(e){$("loginMsg").textContent=e.message}};
+$("logout").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async user=>{
+ if(!user){$("login").classList.remove("hidden");$("app").classList.add("hidden");return}
+ if(user.uid!==ADMIN_UID){$("loginMsg").textContent="This account is not authorized for Admin.";await signOut(auth);return}
+ $("login").classList.add("hidden");$("app").classList.remove("hidden");load();
+});
+function reset(){editing=null;["title","price","highlights","description","imageUrls"].forEach(id=>$(id).value="");$("formTitle").textContent="Add new ID";$("publish").textContent="PUBLISH LISTING";}
+$("cancel").onclick=reset;
+$("publish").onclick=async()=>{
+ const title=$("title").value.trim(),price=$("price").value.trim(),description=$("description").value.trim();
+ const imageUrls=$("imageUrls").value.split(/\\n/).map(x=>x.trim()).filter(x=>/^https:\\/\\//i.test(x)).slice(0,8);
+ if(!title||!price||!description||!imageUrls.length){$("formMsg").textContent="Enter title, price, description and at least one HTTPS image URL.";return}
+ const data={title,price,highlights:$("highlights").value.trim(),description,imageUrls,status:"approved",createdAt:serverTimestamp(),updatedAt:serverTimestamp()};
+ try{if(editing)await updateDoc(doc(db,"listings",editing),{...data,updatedAt:serverTimestamp()});else await addDoc(collection(db,"listings"),data);$("formMsg").textContent="Listing published.";reset();load();}
+ catch(e){$("formMsg").textContent=e.message}
+};
+async function load(){
+ $("listMsg").textContent="Loading…";$("list").innerHTML="";
+ try{const snap=await getDocs(query(collection(db,"listings"),orderBy("createdAt","desc")));$("listMsg").textContent=snap.size+" listing(s)";
+ snap.forEach(d=>{const x=d.data(),el=document.createElement("div");el.className="item";const h=document.createElement("b");h.textContent=x.title||"Untitled";const p=document.createElement("p");p.textContent="₹"+(x.price||"—")+" · "+(x.status||"pending");
+ const actions=document.createElement("div");actions.className="actions";const edit=document.createElement("button");edit.className="alt";edit.textContent="EDIT";edit.onclick=()=>{editing=d.id;$("title").value=x.title||"";$("price").value=x.price||"";$("highlights").value=x.highlights||"";$("description").value=x.description||"";$("imageUrls").value=(x.imageUrls||[]).join("\\n");$("formTitle").textContent="Edit listing";$("publish").textContent="SAVE CHANGES";window.scrollTo(0,0)};
+ const del=document.createElement("button");del.className="alt";del.textContent="DELETE";del.onclick=async()=>{if(confirm("Delete this listing?")){await deleteDoc(doc(db,"listings",d.id));load()}};
+ const hide=document.createElement("button");hide.className="alt";hide.textContent=x.status==="approved"?"UNPUBLISH":"PUBLISH";hide.onclick=async()=>{await updateDoc(doc(db,"listings",d.id),{status:x.status==="approved"?"hidden":"approved"});load()};
+ actions.append(edit,hide,del);el.append(h,p,actions);$("list").append(el)});
+ }catch(e){$("listMsg").textContent=e.message}
+}
+</script></body></html>
